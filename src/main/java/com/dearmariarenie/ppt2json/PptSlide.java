@@ -3,12 +3,11 @@ package com.dearmariarenie.ppt2json;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.Base64;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import org.apache.poi.sl.usermodel.PlaceableShape;
 import org.apache.poi.xslf.usermodel.XSLFConnectorShape;
+import org.apache.poi.xslf.usermodel.XSLFGroupShape;
 import org.apache.poi.xslf.usermodel.XSLFPictureShape;
+import org.apache.poi.xslf.usermodel.XSLFShape;
 import org.apache.poi.xslf.usermodel.XSLFSlide;
 import org.apache.poi.xslf.usermodel.XSLFTextShape;
 import org.slf4j.Logger;
@@ -21,7 +20,9 @@ public class PptSlide
     @JsonProperty
     private List<String> text = new ArrayList<>();
     @JsonProperty
-    private Map<String, String> images = new HashMap<>();
+    private List<String> images = new ArrayList<>();
+    @JsonProperty
+    private List<PptSlide> groups = new ArrayList<>();
 
     public PptSlide()
     {
@@ -31,29 +32,39 @@ public class PptSlide
     {
         for (var shape : slide.getShapes())
         {
+            addShape(shape);
+        }
+    }
 
-            if (shape instanceof XSLFTextShape textShape)
+    public void addShape(XSLFShape shape)
+    {
+        if (shape instanceof XSLFTextShape textShape)
+        {
+            text.add(textShape.getText());
+        }
+        else if (shape instanceof XSLFPictureShape picShape)
+        {
+            images.add(
+                Base64.getEncoder().encodeToString(picShape.getPictureData().getData())
+            );
+        }
+        else if(shape instanceof XSLFGroupShape grpShape)
+        {
+            for (var child : grpShape.getShapes())
             {
-                logger.info("Found XSLFTextShape {}", shape.getShapeName());
-                logger.info("Adding text: {}", textShape.getText());
-                text.add(textShape.getText());
+                var newGroup = new PptSlide();
+                newGroup.addShape(child);
+                groups.add(newGroup);
             }
-            else if (shape instanceof XSLFPictureShape picShape)
-            {
-                logger.info("Found XSLFPictureShape {}", shape.getShapeName());
-                images.put(
-                    picShape.getName(),
-                    Base64.getEncoder().encodeToString(picShape.getPictureData().getData())
-                );
-            }
-            else if (shape instanceof XSLFConnectorShape)
-            {
-                logger.info("Found XSLFConnectorShape {}", shape.getShapeName());
-            }
-            else
-            {
-                logger.warn("Found Unknown Shape {}", shape.getShapeName());
-            }
+        }
+        else if (shape instanceof XSLFConnectorShape)
+        {
+            // TODO account for lines
+            logger.info("Found XSLFConnectorShape {}", shape.getShapeName());
+        }
+        else
+        {
+            logger.warn("Found Unknown Shape {}", shape.getShapeName());
         }
     }
 }

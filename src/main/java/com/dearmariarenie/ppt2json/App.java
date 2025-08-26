@@ -21,6 +21,8 @@ public class App
             System.exit(1);
         }
 
+        logger.info("Loading file {}", args[0]);
+
         var ppt = new PptSlideshow(args[0]);
         try
         {
