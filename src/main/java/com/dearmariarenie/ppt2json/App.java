@@ -1,4 +1,4 @@
-package com.dearmariarenie;
+package com.dearmariarenie.ppt2json;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
