@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.poi.xslf.usermodel.XMLSlideShow;
 import org.slf4j.Logger;
@@ -17,7 +18,7 @@ public class PptSlideshow
     private static final Logger logger = LoggerFactory.getLogger(PptSlideshow.class);
 
     @JsonProperty
-    List<PptSlide> slides;
+    List<PptSlide> slides = new ArrayList<>();
 
     public PptSlideshow(String filename)
     {
@@ -39,7 +40,7 @@ public class PptSlideshow
 
         try (var slideshow = new XMLSlideShow(new FileInputStream(inputFile)))
         {
-            logger.info(slideshow.toString());
+            loadFromFile(slideshow);
         }
         catch(IOException e)
         {
@@ -59,7 +60,6 @@ public class PptSlideshow
 
     public String toJsonString() throws JsonProcessingException
     {
-        // TODO implement
         return new ObjectMapper()
             .enable(SerializationFeature.INDENT_OUTPUT)
             .writeValueAsString(this)
