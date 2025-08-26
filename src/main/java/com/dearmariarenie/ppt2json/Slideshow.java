@@ -52,9 +52,7 @@ public class Slideshow
     {
         for (var slide : ppt.getSlides())
         {
-            var newSlide = new Slide();
-            newSlide.load(slide);
-            slides.add(newSlide);
+            slides.add(new Slide(slide));
         }
     }
 

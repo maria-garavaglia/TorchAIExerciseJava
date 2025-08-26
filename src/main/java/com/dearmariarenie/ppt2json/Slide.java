@@ -7,7 +7,6 @@ import java.util.List;
 import org.apache.poi.xslf.usermodel.XSLFConnectorShape;
 import org.apache.poi.xslf.usermodel.XSLFGroupShape;
 import org.apache.poi.xslf.usermodel.XSLFPictureShape;
-import org.apache.poi.xslf.usermodel.XSLFShape;
 import org.apache.poi.xslf.usermodel.XSLFSlide;
 import org.apache.poi.xslf.usermodel.XSLFTextShape;
 import org.slf4j.Logger;
@@ -22,49 +21,44 @@ public class Slide
     @JsonProperty
     private List<String> images = new ArrayList<>();
     @JsonProperty
-    private List<Slide> groups = new ArrayList<>();
+    private List<Shape> children = new ArrayList<>();
 
     public Slide()
     {
     }
 
-    public void load(XSLFSlide slide)
+    public Slide(XSLFSlide slide)
     {
         for (var shape : slide.getShapes())
         {
-            addShape(shape);
-        }
-    }
-
-    public void addShape(XSLFShape shape)
-    {
-        if (shape instanceof XSLFTextShape textShape)
-        {
-            text.add(textShape.getText());
-        }
-        else if (shape instanceof XSLFPictureShape picShape)
-        {
-            images.add(
-                Base64.getEncoder().encodeToString(picShape.getPictureData().getData())
-            );
-        }
-        else if(shape instanceof XSLFGroupShape grpShape)
-        {
-            for (var child : grpShape.getShapes())
+            if (shape instanceof XSLFTextShape testInput)
             {
-                var newGroup = new Slide();
-                newGroup.addShape(child);
-                groups.add(newGroup);
+                text.add(testInput.getText());
             }
-        }
-        else if (shape instanceof XSLFConnectorShape)
-        {
-            // TODO account for lines
-            logger.info("Found XSLFConnectorShape {}", shape.getShapeName());
-        }
-        else
-        {
-            logger.warn("Found Unknown Shape {}", shape.getShapeName());
+            else if (shape instanceof XSLFPictureShape picInput)
+            {
+                images.add(
+                    Base64.getEncoder().encodeToString(
+                        picInput.getPictureData().getData()
+                    )
+                );
+            }
+            else if(shape instanceof XSLFGroupShape groupInput)
+            {
+                for (var childInput : groupInput.getShapes())
+                {
+                    children.add(new Shape(childInput));
+                }
+            }
+            else if (shape instanceof XSLFConnectorShape)
+            {
+                // TODO account for lines
+                logger.info("Found XSLFConnectorShape {}", shape.getShapeName());
+            }
+            else
+            {
+                logger.warn("Found Unknown Shape {}", shape.getShapeName());
+            }
         }
     }
 }
