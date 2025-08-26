@@ -24,7 +24,7 @@ public class App
         var ppt = new PptSlideshow(args[0]);
         try
         {
-            logger.info(ppt.toJsonString());
+            logger.info("\n{}", ppt.toJsonString());
         }
         catch(JsonProcessingException e)
         {
