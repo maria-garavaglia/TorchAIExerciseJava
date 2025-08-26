@@ -23,7 +23,7 @@ public class App
 
         logger.info("Loading file {}", args[0]);
 
-        var ppt = new PptSlideshow(args[0]);
+        var ppt = new Slideshow(args[0]);
         try
         {
             logger.info("\n{}", ppt.toJsonString());

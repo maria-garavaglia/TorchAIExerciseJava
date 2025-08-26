@@ -13,14 +13,14 @@ import org.apache.poi.xslf.usermodel.XMLSlideShow;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class PptSlideshow
+public class Slideshow
 {
-    private static final Logger logger = LoggerFactory.getLogger(PptSlideshow.class);
+    private static final Logger logger = LoggerFactory.getLogger(Slideshow.class);
 
     @JsonProperty
-    List<PptSlide> slides = new ArrayList<>();
+    List<Slide> slides = new ArrayList<>();
 
-    public PptSlideshow(String filename)
+    public Slideshow(String filename)
     {
         var inputFile = new File(filename);
 
@@ -52,7 +52,7 @@ public class PptSlideshow
     {
         for (var slide : ppt.getSlides())
         {
-            var newSlide = new PptSlide();
+            var newSlide = new Slide();
             newSlide.load(slide);
             slides.add(newSlide);
         }

@@ -13,18 +13,18 @@ import org.apache.poi.xslf.usermodel.XSLFTextShape;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class PptSlide
+public class Slide
 {
-    private static final Logger logger = LoggerFactory.getLogger(PptSlide.class);
+    private static final Logger logger = LoggerFactory.getLogger(Slide.class);
 
     @JsonProperty
     private List<String> text = new ArrayList<>();
     @JsonProperty
     private List<String> images = new ArrayList<>();
     @JsonProperty
-    private List<PptSlide> groups = new ArrayList<>();
+    private List<Slide> groups = new ArrayList<>();
 
-    public PptSlide()
+    public Slide()
     {
     }
 
@@ -52,7 +52,7 @@ public class PptSlide
         {
             for (var child : grpShape.getShapes())
             {
-                var newGroup = new PptSlide();
+                var newGroup = new Slide();
                 newGroup.addShape(child);
                 groups.add(newGroup);
             }
