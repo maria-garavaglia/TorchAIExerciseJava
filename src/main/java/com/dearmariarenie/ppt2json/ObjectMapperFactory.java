@@ -16,6 +16,9 @@ import org.apache.poi.xslf.usermodel.XSLFPictureShape;
 import org.apache.poi.xslf.usermodel.XSLFSlide;
 import org.apache.poi.xslf.usermodel.XSLFTextShape;
 
+/**
+ *
+ */
 public class ObjectMapperFactory
 {
     public static ObjectMapper create()

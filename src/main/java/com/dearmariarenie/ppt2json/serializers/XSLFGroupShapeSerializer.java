@@ -10,9 +10,16 @@ import org.apache.poi.xslf.usermodel.XSLFGroupShape;
 import org.apache.poi.xslf.usermodel.XSLFPictureShape;
 import org.apache.poi.xslf.usermodel.XSLFShape;
 import org.apache.poi.xslf.usermodel.XSLFTextShape;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+/**
+ * Converts an Apache POI XSLFGroupShape to JSON
+ */
 public class XSLFGroupShapeSerializer extends StdSerializer<XSLFGroupShape>
 {
+    private static final Logger logger = LoggerFactory.getLogger(XSLFGroupShapeSerializer.class);
+
     public XSLFGroupShapeSerializer()
     {
         this(null);
@@ -30,6 +37,9 @@ public class XSLFGroupShapeSerializer extends StdSerializer<XSLFGroupShape>
         SerializerProvider provider
     ) throws IOException
     {
+        // Note, this generally matches XSLFSlideSerializer, both hold shapes in the same way but
+        // otherwise there's not much in common between them.
+
         // separate child shapes by type
         var textShapes = new ArrayList<XSLFShape>();
         var imageShapes = new ArrayList<XSLFShape>();
@@ -53,6 +63,10 @@ public class XSLFGroupShapeSerializer extends StdSerializer<XSLFGroupShape>
             else if (s instanceof XSLFGroupShape)
             {
                 groupShapes.add(s);
+            }
+            else
+            {
+                logger.warn("Found shape of unknown type within group");
             }
         }
 

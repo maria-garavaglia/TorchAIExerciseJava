@@ -6,6 +6,9 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import java.io.IOException;
 import org.apache.poi.xslf.usermodel.XSLFTextShape;
 
+/**
+ * Converts an Apache POI XSLFTextShape to JSON
+ */
 public class XSLFTextShapeSerializer extends StdSerializer<XSLFTextShape>
 {
     public XSLFTextShapeSerializer()

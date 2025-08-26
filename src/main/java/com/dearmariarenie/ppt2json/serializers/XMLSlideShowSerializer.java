@@ -6,6 +6,9 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import java.io.IOException;
 import org.apache.poi.xslf.usermodel.XMLSlideShow;
 
+/**
+ * Converts an Apache POI XMLSlideShow to JSON
+ */
 public class XMLSlideShowSerializer extends StdSerializer<XMLSlideShow>
 {
     public XMLSlideShowSerializer()

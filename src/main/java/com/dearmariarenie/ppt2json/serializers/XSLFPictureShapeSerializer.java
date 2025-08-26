@@ -7,6 +7,9 @@ import java.io.IOException;
 import java.util.Base64;
 import org.apache.poi.xslf.usermodel.XSLFPictureShape;
 
+/**
+ * Converts an Apache POI XSLFPictureShape to JSON
+ */
 public class XSLFPictureShapeSerializer extends StdSerializer<XSLFPictureShape>
 {
     public XSLFPictureShapeSerializer()

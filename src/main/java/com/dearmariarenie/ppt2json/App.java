@@ -7,6 +7,9 @@ import org.apache.poi.xslf.usermodel.XMLSlideShow;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Entry point for the application.
+ */
 public class App
 {
     private static final Logger logger = LoggerFactory.getLogger(App.class);

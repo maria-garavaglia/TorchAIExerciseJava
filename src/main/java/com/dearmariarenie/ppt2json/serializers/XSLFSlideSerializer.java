@@ -11,9 +11,16 @@ import org.apache.poi.xslf.usermodel.XSLFPictureShape;
 import org.apache.poi.xslf.usermodel.XSLFShape;
 import org.apache.poi.xslf.usermodel.XSLFSlide;
 import org.apache.poi.xslf.usermodel.XSLFTextShape;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+/**
+ * Converts an Apache POI XSLFSlide to JSON
+ */
 public class XSLFSlideSerializer extends StdSerializer<XSLFSlide>
 {
+    private static final Logger logger = LoggerFactory.getLogger(XSLFSlideSerializer.class);
+
     public XSLFSlideSerializer()
     {
         this(null);
@@ -31,6 +38,9 @@ public class XSLFSlideSerializer extends StdSerializer<XSLFSlide>
         SerializerProvider provider
     ) throws IOException
     {
+        // Note, this generally matches XSLFGroupShapeSerializer, both hold shapes in the same way
+        // but otherwise there's not much in common between them.
+
         // separate child shapes by type
         var textShapes = new ArrayList<XSLFShape>();
         var imageShapes = new ArrayList<XSLFShape>();
@@ -54,6 +64,10 @@ public class XSLFSlideSerializer extends StdSerializer<XSLFSlide>
             else if (s instanceof XSLFGroupShape)
             {
                 groupShapes.add(s);
+            }
+            else
+            {
+                logger.warn("Found shape of unknown type");
             }
         }
 
